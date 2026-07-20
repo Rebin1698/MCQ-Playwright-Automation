@@ -167,5 +167,146 @@ await expect(
     await this.page.waitForTimeout(1000);
 
   }
+  async openProfilePage() {
+
+  await this.page.getByRole('button', {
+    name: 'My Profile'
+  }).click();
+
+}
+
+async updateFirstName(firstName: string) {
+
+  await this.page.getByLabel('First Name').clear();
+
+  await this.page.getByLabel('First Name').fill(firstName);
+
+}
+
+async saveChanges() {
+
+  await this.page.getByRole('button', {
+    name: 'Save Changes'
+  }).click();
+  
+  
+
+}
+async updateLastName(lastName: string) {
+
+  await this.page.getByLabel('Last Name').clear();
+
+  await this.page.getByLabel('Last Name').fill(lastName);
+
+}
+async updateGender(gender: string) {
+
+  await this.page.getByRole('combobox').click();
+
+  await this.page.getByRole('option', {
+    name: gender,
+    exact: true
+  }).click();
+
+}
+async updateMobileNumber(number: string) {
+
+  await this.page.getByLabel('Mobile Number').clear();
+
+  await this.page.getByLabel('Mobile Number').fill(number);
+
+}
+async updateDOB(date: string) {
+
+  await this.page.getByLabel('Date of Birth').fill(date);
+
+}
+async openAccountSettings() {
+
+  await this.openProfilePage();
+
+  await this.page.getByRole('button', {
+    name: 'Account Settings'
+  }).click();
+
+}
+
+async enterCurrentPassword(password: string) {
+
+  const currentPassword = this.page.getByLabel('Current Password');
+
+  await currentPassword.clear();
+
+  await currentPassword.fill(password);
+
+}
+
+async enterNewPassword(password: string) {
+
+  const newPassword = this.page.getByRole('textbox', {
+    name: 'New Password',
+    exact: true
+  });
+
+  await newPassword.clear();
+
+  await newPassword.fill(password);
+
+}
+
+async enterConfirmPassword(password: string) {
+
+  const confirmPassword = this.page.getByRole('textbox', {
+    name: 'Confirm New Password'
+  });
+
+  await confirmPassword.clear();
+
+  await confirmPassword.fill(password);
+
+}
+
+async updateAccount() {
+
+  await this.page.getByRole('button', {
+    name: 'UPDATE ACCOUNT'
+  }).click();
+
+}
+async clickCurrentPasswordEye() {
+
+  await this.page.getByLabel('Current Password')
+    .locator('..')
+    .getByRole('button')
+    .click();
+
+}
+async clickNewPasswordEye() {
+
+  await this.page.getByLabel('New Password', {
+    exact: true
+  })
+    .locator('..')
+    .getByRole('button')
+    .last()
+    .click();
+
+}
+
+async clickConfirmPasswordEye() {
+
+  await this.page.getByLabel('Confirm New Password')
+    .locator('..')
+    .getByRole('button')
+    .click();
+
+}
+async logout() {
+
+  await this.page.getByRole('button', {
+    name: 'Logout'
+  }).click();
+
+}
 
 }

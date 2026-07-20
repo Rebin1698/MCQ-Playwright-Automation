@@ -52,7 +52,7 @@ await expect(
   await this.page.getByRole('button', {
     name: 'LOGIN'
   }).click();
-   await this.page.waitForLoadState('networkidle');
+   
 
 }
 async verifyLoginSuccess() {
